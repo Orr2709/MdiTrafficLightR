@@ -10,11 +10,19 @@ using System.Windows.Forms;
 
 namespace MdiTrafficLightApp
 {
-    public partial class Form1 : Form
+    public partial class LogForm : Form
     {
-        public Form1()
+        public LogForm()
         {
             InitializeComponent();
+        }
+
+        public void AddLog(string message)
+        {
+            if (lstLog != null)
+            {
+                lstLog.Items.Add($"{DateTime.Now:HH:mm:ss} - {message}");
+            }
         }
     }
 }
